@@ -1,4 +1,4 @@
-package error
+package user_error
 
 
 // UserNotFoundError represents an error when a user is not found.

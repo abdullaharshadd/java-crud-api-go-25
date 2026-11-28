@@ -1,4 +1,3 @@
-```go
 package main
 
 import (
@@ -45,4 +44,3 @@ func buildRouter() http.Handler {
 
 	return r
 }
-```

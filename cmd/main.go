@@ -1,11 +1,13 @@
-package main
+package smartcontact
 
 import (
 	"context"
 	"log"
+	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
+	"time"
 
 	"github.com/go-chi/chi/v5"
 	"migrated-app/internal/config"
@@ -17,7 +19,11 @@ import (
 // RegisterRoutes registers all the HTTP routes.
 func RegisterRoutes(r chi.Router) {
 	// Placeholder for route registration
-	// Routes should be registered here based on the source file's routes.
+	// Example:
+	r.Route("/users", func(r chi.Router) {
+		r.Post("/create", userService.CreateUser)
+		r.Get("/{id}", userService.GetUserById)
+	})
 }
 
 func main() {
@@ -59,7 +65,12 @@ func main() {
 	log.Println("Shutting down server...")
 
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-	defer cancel()
+	delayedClose := time.After(5 * time.Second)
+	select {
+	case <-delayedClose:
+		cancel()
+	case <-ctx.Done():
+	}
 	if err := srv.Shutdown(ctx); err != nil {
 		log.Fatal("Server forced to shutdown:", err)
 	}

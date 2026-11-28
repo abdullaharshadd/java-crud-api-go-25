@@ -1,4 +1,3 @@
-```go
 package main
 
 import (
@@ -58,4 +57,3 @@ func main() {
 		log.Error().Err(err).Msg("graceful shutdown failed")
 	}
 }
-```

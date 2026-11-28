@@ -1,5 +1,5 @@
 // cmd/api/user_controller.go
-package main
+package api
 
 import (
 	"encoding/json"

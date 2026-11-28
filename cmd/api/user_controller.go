@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"strconv"
 
-	"migrated-app/pkg/error"
+	"migrated-app/pkg/user_error"
 	"migrated-app/pkg/handler"
 	"migrated-app/pkg/model"
 	"migrated-app/pkg/service"

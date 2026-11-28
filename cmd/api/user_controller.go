@@ -6,12 +6,12 @@ import (
 	"net/http"
 	"strconv"
 
-	"migrated-app/pkg/user_error"
+	"migrated-app/pkg/error"
 	"migrated-app/pkg/handler"
 	"migrated-app/pkg/model"
 	"migrated-app/pkg/service"
 	"migrated-app/pkg/repository"
-	"github.com/labstack/echo/v4"
+	"github.com/go-chi/chi/v5"
 )
 
 type UserController struct {

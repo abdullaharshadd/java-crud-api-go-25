@@ -1,4 +1,4 @@
-package smartcontact
+package main
 
 import (
 	"context"

@@ -1,8 +1,5 @@
 package error
 
-import (
-	"errors"
-)
 
 // UserNotFoundError represents an error when a user is not found.
 type UserNotFoundError struct {

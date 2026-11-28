@@ -1,3 +1,4 @@
+```go
 package main
 
 import (
@@ -9,15 +10,37 @@ import (
 	"time"
 
 	"github.com/rs/zerolog/log"
+	"github.com/go-chi/chi/v5"
+	"github.com/go-chi/chi/v5/middleware"
+	"migrated-app/cmd/api"
+	"migrated-app/internal/config"
+	"migrated-app/pkg/repository"
+	"migrated-app/pkg/service"
 )
 
 func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
+	cfg := config.LoadConfig()
+
+	db, err := config.ConnectToDatabase(cfg.DatabaseURL)
+	if err != nil {
+		log.Fatal().Err(err).Msg("failed to connect to database")
+	}
+	defer db.Close()
+
+	userRepo := repository.NewUserRepository(db)
+	userService := service.NewUserService(userRepo)
+	userController := api.NewUserController(userService)
+
+	r := buildRouter()
+	userController.RegisterRoutes(r)
+	api.RegisterRoutes(r)
+
 	srv := &http.Server{
 		Addr:    ":8080",
-		Handler: buildRouter(),
+		Handler: r,
 	}
 
 	go func() {
@@ -35,3 +58,4 @@ func main() {
 		log.Error().Err(err).Msg("graceful shutdown failed")
 	}
 }
+```

@@ -4,7 +4,7 @@ package service
 import (
 	"context"
 	"errors"
-	"migrated-app/pkg/error"
+	"migrated-app/pkg/user_error"
 	"migrated-app/pkg/model"
 	"migrated-app/pkg/repository"
 )
@@ -36,7 +36,7 @@ func (s *UserServiceImp) FetchUserById(ctx context.Context, id int) (*model.User
 		return nil, err
 	}
 	if user == nil {
-		return nil, error.NewUserNotFoundError("User not found")
+		return nil, user_error.NewUserNotFoundError("User not found")
 	}
 	return user, nil
 }

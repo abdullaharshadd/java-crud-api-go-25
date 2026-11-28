@@ -1,20 +1,41 @@
-// pkg/service/user_service.go
-package service
+// internal/smartcontact/error/rest_response_entity_exception_handling.go
+package error
 
 import (
-	"context"
+	"net/http"
 	"migrated-app/pkg/model"
-	"migrated-app/pkg/repository"
 )
 
-type UserService struct {
-	userRepository *repository.UserRepository
+// UserNotFoundException represents a custom exception for user not found scenarios.
+type UserNotFoundException struct {
+	error
 }
 
-func NewUserService(userRepository *repository.UserRepository) *UserService {
-	return &UserService{userRepository: userRepository}
+// NewUserNotFoundException creates a new UserNotFoundException with an optional cause error.
+func NewUserNotFoundException(msg string, cause error) *UserNotFoundException {
+	return &UserNotFoundException{
+		error: fmt.Errorf("%w: %s", cause, msg),
+	}
 }
 
-func (s *UserService) GetUserByID(ctx context.Context, id int) (*model.User, error) {
-	return s.userRepository.GetUserByID(ctx, id)
+// ErrorResponse handles exceptions and returns a structured error response.
+func ErrorResponse(err error) (*http.Response, error) {
+	var status int
+	var message string
+	
+	if errors.As(err, &UserNotFoundException{}) {
+		status = http.StatusNotFound
+	} else {
+		status = http.StatusInternalServerError
+	}
+	
+	message = err.Error()
+	errorMessage := model.NewErrorMessage(status, message)
+	
+	response := &http.Response{
+		StatusCode: status,
+		Body:       ioutil.NopCloser(bytes.NewBuffer(errorMessage)),
+	}
+	
+	return response, nil
 }

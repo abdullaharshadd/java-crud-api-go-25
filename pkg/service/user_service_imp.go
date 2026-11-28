@@ -3,7 +3,6 @@ package service
 
 import (
 	"context"
-	"errors"
 	"migrated-app/pkg/user_error"
 	"migrated-app/pkg/model"
 	"migrated-app/pkg/repository"

@@ -9,7 +9,8 @@ import (
 	"time"
 
 	"github.com/rs/zerolog/log"
-	"github.com/labstack/echo/v4"
+	"github.com/go-chi/chi/v5"
+	"github.com/go-chi/chi/v5/middleware"
 	"migrated-app/cmd/api"
 	"migrated-app/internal/config"
 	"migrated-app/pkg/repository"
@@ -32,7 +33,7 @@ func main() {
 	userService := service.NewUserService(userRepo)
 	userController := api.NewUserController(userService)
 
-	r := echo.New()
+	r := buildRouter()
 	userController.RegisterRoutes(r)
 	api.RegisterRoutes(r)
 

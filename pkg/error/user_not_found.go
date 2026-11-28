@@ -1,18 +1,36 @@
-// pkg/error/user_not_found.go
 package error
 
 import (
-	"fmt"
 	"errors"
 )
 
-// UserNotFoundErr represents an error when a user is not found.
-var UserNotFoundErr = errors.New("user not found")
+// UserNotFoundError represents an error when a user is not found.
+type UserNotFoundError struct {
+	message string
+	cause   error
+	enableSuppression bool
+	writableStackTrace bool
+}
 
-// NewUserNotFoundError creates a new UserNotFoundError with an optional message.
-func NewUserNotFoundError(message string) error {
-	if message == "" {
-		return UserNotFoundErr
+// NewUserNotFoundError creates a new UserNotFoundError with an optional message and cause.
+func NewUserNotFoundError(message string, cause error, enableSuppression bool, writableStackTrace bool) *UserNotFoundError {
+	return &UserNotFoundError{
+		message: message,
+		cause: cause,
+	enableSuppression: enableSuppression,
+	writableStackTrace: writableStackTrace,
 	}
-	return fmt.Errorf("%s: %w", message, UserNotFoundErr)
+}
+
+// Error returns the error message.
+func (e *UserNotFoundError) Error() string {
+	if e.message != "" {
+		return e.message
+	}
+	return "user not found"
+}
+
+// Unwrap returns the underlying cause.
+func (e *UserNotFoundError) Unwrap() error {
+	return e.cause
 }

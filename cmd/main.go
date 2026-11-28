@@ -11,8 +11,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"migrated-app/internal/config"
-	"migrated-app/pkg/model"
-	"migrated-app/pkg/repository"
+		"migrated-app/pkg/repository"
 	"migrated-app/pkg/service"
 )
 

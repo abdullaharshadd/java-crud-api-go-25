@@ -28,6 +28,26 @@ func (r *UserRepository) GetUserByID(ctx context.Context, id int) (*model.User, 
 	return &user, nil
 }
 
+func (r *UserRepository) SaveUser(ctx context.Context, user *model.User) (*model.User, error) {
+	// Implementation for saving a user
+	return user, nil // Placeholder implementation
+}
+
+func (r *UserRepository) FetchUserList(ctx context.Context) ([]*model.User, error) {
+	// Implementation for fetching a list of users
+	return []*model.User{}, nil // Placeholder implementation
+}
+
+func (r *UserRepository) DeleteUser(ctx context.Context, id int) error {
+	// Implementation for deleting a user
+	return nil // Placeholder implementation
+}
+
+func (r *UserRepository) UpdateUser(ctx context.Context, id int, user *model.User) (*model.User, error) {
+	// Implementation for updating a user
+	return user, nil // Placeholder implementation
+}
+
 func (r *UserRepository) FindUserByName(ctx context.Context, name string) (*model.User, error) {
 	var user model.User
 	row := r.db.QueryRowContext(ctx, "SELECT id, name, email, password, role, about FROM users WHERE name = ?", name)

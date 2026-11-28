@@ -38,7 +38,7 @@ func ErrorResponse(err error) (*http.Response, error) {
 	
 	response := &http.Response{
 		StatusCode: status,
-		Body:       ioutil.NopCloser(bytes.NewBuffer(errorMessage)),
+		Body:       ioutil.NopCloser(bytes.NewBuffer([]byte(errorMessage.Message))),
 	}
 	
 	return response, nil

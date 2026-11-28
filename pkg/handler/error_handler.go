@@ -2,8 +2,12 @@
 package error
 
 import (
+	"bytes"
+	"fmt"
+	"io/ioutil"
 	"net/http"
 	"migrated-app/pkg/model"
+	"errors"
 )
 
 // UserNotFoundException represents a custom exception for user not found scenarios.

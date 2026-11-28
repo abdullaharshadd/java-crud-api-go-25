@@ -1,5 +1,5 @@
 // internal/smartcontact/error/rest_response_entity_exception_handling.go
-package error
+package errors_custom
 
 import (
 	"bytes"

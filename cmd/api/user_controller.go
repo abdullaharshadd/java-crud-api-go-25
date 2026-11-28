@@ -11,7 +11,7 @@ import (
 	"migrated-app/pkg/model"
 	"migrated-app/pkg/service"
 	"migrated-app/pkg/repository"
-	"github.com/go-chi/chi/v5"
+	"github.com/labstack/echo/v4"
 )
 
 type UserController struct {
